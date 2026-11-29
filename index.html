@@ -114,6 +114,39 @@ section{padding:56px 0 8px}
 .bf p{margin:0;font-size:14px;color:var(--mut)}
 .plan .btn{background:var(--acc);color:var(--ink)}
 
+/* semipresencial (herói) */
+.semi{position:relative;overflow:hidden;background:#0a0b08;border-bottom:1px solid var(--line);padding:76px 0}
+.semi::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(212,255,58,.09),transparent 70%);pointer-events:none}
+.semi-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.semi-k{display:inline-block;font-size:13px;font-weight:600;color:var(--lime);border:1px solid rgba(212,255,58,.35);padding:7px 14px;border-radius:999px}
+.semi h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;margin:20px 0 16px;text-wrap:balance}
+.semi-lead{color:var(--mut);font-size:17px;max-width:52ch;margin:0 0 26px}
+.semi-list{list-style:none;padding:0;margin:0 0 30px;border-top:1px solid var(--line)}
+.semi-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.semi-list li span{color:var(--mut);font-size:13.5px;text-align:right}
+.semi-buy{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.semi-v{font-size:56px;font-weight:800;line-height:1;color:var(--tx);white-space:nowrap}
+.semi-v small{font-size:20px;margin-right:4px;color:var(--mut)}
+.semi-per{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.semi-note{margin-top:16px;font-size:13px;color:var(--mut)}
+.semi-ph{position:relative;align-self:stretch;min-height:480px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#14160f}
+.semi-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.2) contrast(1.08)}
+.semi-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,11,8,.9))}
+.semi-ph b{position:absolute;left:22px;bottom:20px;z-index:1;font-size:15px;font-weight:600}
+@media(max-width:820px){.semi{padding:48px 0}.semi-in{grid-template-columns:1fr;gap:28px}.semi-ph{min-height:300px;order:-1}.semi-v{font-size:46px}}
+@media(max-width:600px){.semi-list li{flex-direction:column;gap:2px}.semi-list li span{text-align:left}}
+/* ficha mensal */
+.ficha{--acc:var(--lime);display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:end;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ficha h2{font-size:clamp(26px,3.2vw,34px);font-weight:800;margin:12px 0 8px}
+.ficha p{margin:0}
+.ficha-list{list-style:none;padding:0;margin:14px 0 0;font-size:14.5px}
+.ficha-list li{display:flex;gap:9px;margin:6px 0}
+.ficha-list li::before{content:"✓";color:var(--lime);font-weight:800}
+.ficha-up{font-size:13.5px;color:var(--mut);margin-top:14px!important}
+.ficha-up a{color:var(--tx)}
+.ficha .btn{margin-top:14px}
+@media(max-width:700px){.ficha{grid-template-columns:1fr}}
+
 /* nutris */
 .nutri{display:flex;gap:18px;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px;align-items:flex-start;flex-wrap:wrap}
 .nutri img{width:140px;height:160px;object-fit:cover;object-position:60% 20%;border-radius:14px;border:2px solid var(--lime)}
@@ -179,7 +212,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
 <script src="artes.js?v=20261122a"></script>
 <header><div class="wrap">
   <a class="logo" href="#"><i>FR</i>FAMÍLIA FR</a>
-  <nav><a href="#planos">Planos</a><a class="hm" href="#nutris">Nutris</a><a class="hm" href="#como">Como funciona</a><a class="ig hidden" id="nav-ig" target="_blank" rel="noopener" aria-label="Instagram"></a></nav>
+  <nav><a href="#semi">Semipresencial</a><a href="#planos">Planos</a><a class="hm" href="#nutris">Nutris</a><a class="hm" href="#como">Como funciona</a><a class="ig hidden" id="nav-ig" target="_blank" rel="noopener" aria-label="Instagram"></a></nav>
 </div></header>
 
 <div class="hero"><div class="glow"></div><div class="wrap">
@@ -193,9 +226,46 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
   <img class="ph" src="img/fr-barra.webp" alt="">
 </div></div>
 
+<section id="semi" class="semi"><div class="wrap semi-in">
+  <div class="semi-tx">
+    <span class="semi-k">FR Semipresencial · Turma de sábado</span>
+    <h2>O método inteiro. E o FR ao seu lado a cada 15 dias.</h2>
+    <p class="semi-lead">Tudo o que a consultoria entrega, mais treino presencial com o FR aos sábados para ajustar execução, carga e rota. As vagas são poucas, porque cada sábado é dedicado a quem está nesta turma.</p>
+    <ul class="semi-list">
+      <li>Avaliação física presencial <span>no início e no fim do ciclo</span></li>
+      <li>Treino presencial com o FR <span>a cada 15 dias, aos sábados</span></li>
+      <li>Periodização completa no app MFIT <span>ajustada a cada encontro</span></li>
+      <li>Avaliação de treino e correção de execução <span>no presencial e por vídeo</span></li>
+      <li>Suporte direto no WhatsApp <span>durante todo o ciclo</span></li>
+    </ul>
+    <div class="semi-buy">
+      <div><span class="semi-v" id="semi-v"></span><span class="semi-per">por ciclo de 60 dias</span></div>
+      <button class="btn" data-open="semi">Quero uma vaga no sábado</button>
+    </div>
+    <div class="semi-note">Vagas limitadas aos sábados. A confirmação é feita pelo WhatsApp.</div>
+  </div>
+  <div class="semi-ph"><img src="img/fr-palco.webp" alt="FR em apresentação no palco"><b>Sábado é dia de turma.</b></div>
+</div></section>
+
 <section id="planos"><div class="wrap">
   <div class="sh"><h2>Planos de consultoria</h2><p>Acompanhamento online com treino no app MFIT. Ciclos de 60 dias.</p></div>
   <div class="grid" id="g-consult"></div>
+</div></section>
+
+<section id="ficha"><div class="wrap">
+  <div class="ficha">
+    <div>
+      <span class="tag soft">Para quem já treina em academia</span>
+      <h2>FR Ficha Mensal</h2>
+      <p class="mut">Sua ficha periodizada, nova todo mês no app MFIT. Você conta o seu objetivo e a sua rotina, e a equipe FR monta o mês seguindo a sua evolução.</p>
+      <ul class="ficha-list"><li>Ficha nova a cada mês, com progressão</li><li>Montada para os aparelhos da sua academia</li><li>Treino no app MFIT</li></ul>
+      <p class="ficha-up">Quer avaliação e acompanhamento? Veja a <a href="#planos">consultoria</a> ou o <a href="#semi">Semipresencial</a>.</p>
+    </div>
+    <div>
+      <div class="price"><div class="de">Assinatura</div><div class="v"><small>R$</small><span id="ficha-v"></span></div><div class="per">por mês</div></div>
+      <button class="btn block" data-open="ficha">Quero minha ficha</button>
+    </div>
+  </div>
 </div></section>
 
 <section id="avulsos"><div class="wrap">
@@ -244,6 +314,7 @@ const DEFAULTS = {
   convite: 200, conviteAte: "2026-12-31",
   promoNome: "Black Friday", promoAte: "2026-12-31",
   avulso: 67, avulsoGuia: 80,
+  semi: 300, ficha: 60,
   descConsult: 20, descCombo: 30,
   whatsapp: "", instagram: "",
   precosOcultos: true, bfAbre: "2026-11-24T12:00",
@@ -365,6 +436,8 @@ function render(){
      nao: incluiDe("convite").curto,
      de: combo, v: C.convite, per:`1º ciclo de 60 dias · convite até ${fmtD(C.conviteAte)}`, cta:"Tenho um convite"});
   document.getElementById("g-consult").innerHTML = cards.map(card).join("");
+  document.getElementById("semi-v").innerHTML = `<small>R$</small>${Number(C.semi).toLocaleString("pt-BR")}`;
+  document.getElementById("ficha-v").textContent = Number(C.ficha).toLocaleString("pt-BR");
 
   const gcard = p => card({id:"pl-"+p.slug, cls: p.secao==="nutri" ? "lime" : "or", arte: (window.FR_ARTES && window.FR_ARTES[p.slug]) ? p.slug : (p.secao==="nutri" ? "nutri" : "halter"), bg: p.secao==="feminino" ? "img/fr-palco.webp" : "",
      tag: p.secao==="nutri" ? "Com " + esc(p.nutri_nome||"nutri parceira") : (p.secao==="feminino" ? "Programa feminino" : "Programa"),
@@ -411,6 +484,8 @@ function calc(){
     return {nome:"Consultoria Online"+(renova?` (${C.promoNome}${S.aluno==="nao"?", cliente novo":S.aluno==="sim"?", aluno":""})`:""), v: vc, de: renova? C.consultoria:null, per:"por ciclo de 60 dias"};
   }
   if(S.id==="convite") return {nome:"Consultoria + Nutri Online (convite de aluno)", v:C.convite, de:combo, per:"1º ciclo de 60 dias"};
+  if(S.id==="semi") return {nome:"FR Semipresencial", v:C.semi, de:null, per:"por ciclo de 60 dias"};
+  if(S.id==="ficha") return {nome:"FR Ficha Mensal", v:C.ficha, de:null, per:"por mês"};
   const a = plano(S.programa) || {nome:"Plano", preco:0, periodo:""};
   const g = S.guia && a.tem_guia;
   return {nome:a.nome+(g?" + guia alimentar":""), v: g? a.preco_guia : a.preco, de: !g && a.preco_de ? a.preco_de : null, per:a.periodo||""};
@@ -435,9 +510,11 @@ function incluiDe(tipo){
     combo: { si:["Tudo da Consultoria Online","Avaliação presencial","Avaliação de treino (1 treino)","Plano alimentar com a nutricionista que você escolher","2 atualizações do plano alimentar no ciclo",`Renovação com ${C.descRenovaCombo}% off após 60 dias`], no:[] },
     convite: { si:["Avaliação online e anamnese completas","Treino montado pra você no app MFIT","Plano alimentar com a nutricionista","2 atualizações do treino no ciclo","Suporte no WhatsApp"],
       no:["Avaliação presencial","Avaliação de treino presencial"], curto:"avaliação presencial" },
+    semi: { si:["Tudo da Consultoria Online","Avaliação física presencial no início e no fim do ciclo","Treino presencial com o FR a cada 15 dias, aos sábados","Periodização no app MFIT ajustada a cada encontro","Avaliação de treino e correção de execução","Suporte direto no WhatsApp"], no:[] },
+    ficha: { si:["Ficha periodizada nova todo mês no app MFIT","Montada para os aparelhos da sua academia","Progressão de um mês para o outro"], no:["Avaliação presencial","Acompanhamento individual e suporte no WhatsApp","Plano alimentar"] },
     programa: prog })[tipo] || null;
 }
-const tipoDoPlano = () => S.id==="convite" ? "convite" : (S.id==="consultoria"||S.id==="combo") ? (S.comNutri ? "combo" : "consultoria") : (S.id.startsWith("pl-") && (plano(S.programa)||{}).secao !== "nutri" ? "programa" : null);
+const tipoDoPlano = () => S.id==="semi" ? "semi" : S.id==="ficha" ? "ficha" : S.id==="convite" ? "convite" : (S.id==="consultoria"||S.id==="combo") ? (S.comNutri ? "combo" : "consultoria") : (S.id.startsWith("pl-") && (plano(S.programa)||{}).secao !== "nutri" ? "programa" : null);
 function blocoInclui(){
   const t = tipoDoPlano(), d = t && incluiDe(t); if(!d) return "";
   return `<div class="inc"><div class="si"><div class="h">O que inclui</div><ul>${d.si.map(i=>`<li>${i}</li>`).join("")}</ul></div>${d.no.length?`<div class="no"><div class="h">Não inclui</div><ul>${d.no.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div>`;
@@ -485,6 +562,8 @@ function drawSheet(){
     if(S.guia && !P.nutri_slug) h += `<div class="fld"><span class="lb">Nutricionista do guia</span><div class="opts">${nutriOpts}</div></div>`;
     if(perguntaAluno()) h += perguntaCliente(false);
   }
+  if(S.id==="semi") h += `<div class="fld"><span class="lb">Melhor turno no sábado</span><div class="opts">${["Manhã","Tarde"].map(t=>`<label class="opt"><input type="radio" name="sab" value="${t}" ${S.sab===t?"checked":""}><span class="t"><b>${t}</b></span></label>`).join("")}</div></div>`;
+  if(S.id==="ficha") h += `<div class="fld"><label for="f-acad">Onde você treina?</label><input type="text" id="f-acad" placeholder="Nome da academia ou em casa" value="${esc(S.acad||"")}"></div>`;
   h += `<div class="fld"><label for="f-nome">Nome completo</label><input type="text" id="f-nome" autocomplete="name" value="${esc(S.nome||"")}"></div>
     <div class="fld"><label for="f-nasc">Data de nascimento</label><input type="date" id="f-nasc" autocomplete="bday" min="1930-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(S.nasc||"")}"></div>
     <div class="fld"><label for="f-email">E-mail</label><input type="email" id="f-email" autocomplete="email" inputmode="email" placeholder="voce@email.com" value="${esc(S.email||"")}"><div class="note" style="margin-top:6px">Usamos para criar o seu acesso ao app de treino (MFIT).</div></div>
@@ -543,6 +622,8 @@ function resumo(){
   if(cpm && cpm.dono) m += `*Indicação (cupom):* ${cpm.dono}\n`;
   if(perguntaAluno() && S.aluno) m += `*Já sou cliente:* ${S.aluno==="sim"?(S.id.startsWith("pl-")?"Sim":"Sim, quero renovar"):"Não, sou cliente novo"}\n`;
   if(S.id==="convite") m += `*Indicado por:* ${S.indicado}\n`;
+  if(S.id==="semi" && S.sab) m += `*Turno no sábado:* ${S.sab}\n`;
+  if(S.id==="ficha" && (S.acad||"").trim()) m += `*Onde treino:* ${S.acad.trim()}\n`;
   m += `*Nome completo:* ${S.nome}\n`;
   if(S.nasc) m += `*Nascimento:* ${S.nasc.split("-").reverse().join("/")}\n`;
   if(S.email) m += `*E-mail:* ${S.email.trim()}\n`;
@@ -614,6 +695,7 @@ document.addEventListener("change", e => {
   if(t.name==="nutri") S.nutri=t.value;
   if(t.name==="programa") S.programa=t.value;
   if(t.name==="guia") S.guia = t.value==="1";
+  if(t.name==="sab") S.sab=t.value;
   if(t.name==="nivel") S.nivel = t.value;
   if(t.id==="f-obj") S.obj=t.value;
   if(t.id==="f-nasc") S.nasc=t.value;
@@ -626,6 +708,7 @@ document.addEventListener("input", e => {
   if(e.target.id==="f-email") S.email=e.target.value;
   if(e.target.id==="f-cel") S.cel=e.target.value;
   if(e.target.id==="f-ind") S.indicado=e.target.value;
+  if(e.target.id==="f-acad") S.acad=e.target.value;
   if(e.target.id==="f-cupom"){ S.cupom=e.target.value; S.cupomTentou=false; }
 });
 document.addEventListener("keydown", e => { if(e.key==="Escape") close(); });
@@ -656,7 +739,7 @@ const PLANO_Q = (new URLSearchParams(location.search).get("plano")||"").toLowerC
 let planoAberto = false;
 function abrirDoLink(){
   if(planoAberto || !PLANO_Q) return;
-  const core = {consultoria:"consultoria", combo:"combo", nutri:"combo", convite:"convite", trimestral:"trimestral"}[PLANO_Q];
+  const core = {consultoria:"consultoria", combo:"combo", nutri:"combo", convite:"convite", trimestral:"trimestral", semi:"semi", semipresencial:"semi", ficha:"ficha"}[PLANO_Q];
   const id = core || (plano(PLANO_Q) ? "pl-"+PLANO_Q : (PLANO_Q==="hiit" && plano("metabolica") ? "pl-metabolica" : null));
   if(!id || (id==="convite" && !ativo(C.conviteAte))) return;
   planoAberto = true; (window.FRDepoisDaAbertura || (f=>f()))(() => setTimeout(()=>open(id), 200));
