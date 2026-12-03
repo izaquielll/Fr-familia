@@ -1,6 +1,25 @@
 /* Família FR · cores e enfeites das áreas (Área do FR e Área da Nutri).
    Cada área guarda a sua escolha neste aparelho. */
 (function(){
+  // WhatsApp no celular: o wa.me aberto de dentro do app instalado (tela inicial) perde a mensagem no caminho.
+  // Abre direto o app com o texto e o link; se o WhatsApp não abrir, cai no wa.me normal.
+  // O texto também vai para a área de transferência, para colar se precisar.
+  if(!window.__frZap){ window.__frZap = true;
+    const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+      if(!a || !celular || e.defaultPrevented) return;
+      let u; try{ u = new URL(a.href); }catch(_){ return; }
+      const tel = u.pathname.replace(/\D/g, ""), txt = u.searchParams.get("text") || "";
+      e.preventDefault();
+      try{ if(txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {}); }catch(_){}
+      const app = "whatsapp://send?" + (tel ? "phone=" + tel + "&" : "") + "text=" + encodeURIComponent(txt);
+      let saiu = false; const marca = () => { saiu = true; };
+      document.addEventListener("visibilitychange", marca, {once:true}); window.addEventListener("pagehide", marca, {once:true});
+      location.href = app;
+      setTimeout(() => { if(!saiu && !document.hidden) location.href = "https://api.whatsapp.com/send?" + (tel ? "phone=" + tel + "&" : "") + "text=" + encodeURIComponent(txt); }, 1600);
+    }, true);
+  }
   const AREA = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
   const VITRINE = AREA === "index"; // vitrine dos clientes: só os enfeites, sem troca de cor
   const KEY = "fr-tema-" + AREA;
