@@ -12,12 +12,20 @@
       let u; try{ u = new URL(a.href); }catch(_){ return; }
       const tel = u.pathname.replace(/\D/g, ""), txt = u.searchParams.get("text") || "";
       e.preventDefault();
+      // Sem número (mandar para um contato a escolher): a tela de compartilhar do celular leva o texto e o link inteiros
+      if(!tel && txt && navigator.share){
+        navigator.share({text: txt}).catch(err => { if(!err || err.name !== "AbortError") abrir(); });
+        return;
+      }
+      abrir();
+      function abrir(){
       try{ if(txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {}); }catch(_){}
       const app = "whatsapp://send?" + (tel ? "phone=" + tel + "&" : "") + "text=" + encodeURIComponent(txt);
       let saiu = false; const marca = () => { saiu = true; };
       document.addEventListener("visibilitychange", marca, {once:true}); window.addEventListener("pagehide", marca, {once:true});
       location.href = app;
       setTimeout(() => { if(!saiu && !document.hidden) location.href = "https://api.whatsapp.com/send?" + (tel ? "phone=" + tel + "&" : "") + "text=" + encodeURIComponent(txt); }, 1600);
+      }
     }, true);
   }
   const AREA = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
