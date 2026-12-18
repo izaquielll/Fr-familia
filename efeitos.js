@@ -460,7 +460,7 @@
       <div class="base"><div class="fog-s">${nave}</div><div class="pad"></div><i class="vap"></i><i class="vap v2"></i><i class="vap v3"></i></div>
       <button class="lancar" type="button">${natal ? "🎅 LANÇAR" : "🚀 LANÇAR"}</button><button class="pular" type="button">Pular ›</button>`;
     document.body.appendChild(s); document.documentElement.style.overflow = "hidden";
-    let ceu = null; try{ ceu = montarCeu(s); }catch(e){ ceu = null; }
+    let ceu = null; try{ ceu = (natal && window.FR_CENA_NATAL) ? window.FR_CENA_NATAL(s) : montarCeu(s); }catch(e){ ceu = null; } // Natal: cena da casa; resto do ano: viagem pela galáxia
     const cont = s.querySelector(".cont"), btn = s.querySelector(".lancar");
     [["3",900],["2",1700],["1",2500]].forEach(([n,t]) => setTimeout(() => { cont.textContent = n; cont.classList.remove("bate"); void cont.offsetWidth; cont.classList.add("bate"); }, t));
     setTimeout(() => { cont.textContent = ""; btn.classList.add("ok"); }, 3300);
@@ -471,7 +471,7 @@
       try{ sessionStorage.setItem(AB.chave,"1"); }catch(e){}
       try{ navigator.vibrate && navigator.vibrate([30,30,60]); }catch(e){}
       s.classList.add("decola");
-      if(ceu){ ceu.lancar(s.querySelector(".fog-s").getBoundingClientRect(), sair); setTimeout(sair, 12000); }
+      if(ceu){ ceu.lancar(s.querySelector(".fog-s").getBoundingClientRect(), sair); if(!ceu.espera) setTimeout(sair, 12000); }
       else { setTimeout(() => s.classList.add("sai"), 1250); setTimeout(sair, 1850); }
     });
     s.querySelector(".pular").addEventListener("click", () => { ceu ? ceu.pular() : sair(); });
