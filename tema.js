@@ -116,7 +116,8 @@
       <rect x="20" y="25" width="12" height="12" rx="4" fill="var(--lime)"/><path d="M22 37 l-3 10 M30 37 l3 10" stroke="#79828b" stroke-width="4" stroke-linecap="round"/></svg>`
   ];
   function dvd(qtd){
-    const lista = AREA === "nutri" ? LEGUMES : AREA === "admin" ? TREINO : [...LEGUMES, ...TREINO];
+    const base = AREA === "nutri" ? LEGUMES : AREA === "admin" ? TREINO : [...LEGUMES, ...TREINO];
+    const lista = !NATAL ? base : VITRINE ? ENFEITES_NATAL : [...ENFEITES_NATAL, ...base];
     const sorteia = atual => { let n; do { n = Math.floor(Math.random() * lista.length); } while(lista.length > 1 && n === atual); return n; };
     const itens = [];
     for(let i = 0; i < qtd; i++){
@@ -279,6 +280,65 @@
       </g>`}, // desenhado pelo FR
   };
 
+
+  /* ===== Natal (até 06/01): gorro nos corredores, enfeites de Natal, neve, pisca-pisca e neve nos cartões ===== */
+  const NATAL = Date.now() < Date.parse("2027-01-07T00:00:00-03:00");
+  const GORRO_POS = {abacate:[27,6], pera:[26,11], maca:[27,12], melancia:[27,16], alface:[27,7], rapaz:[27,6], polvo:[27,4]};
+  const gorro = (x, y) => `<g transform="translate(${x} ${y}) rotate(-14) scale(.95)"><path d="M-8 0 C-7 -8 -1 -13 8 -15 C5 -10 6 -5 8 0 Z" fill="#d32f2f"/><path d="M-3 -5 C-1 -9 3 -11 6 -12" stroke="#ff6b6b" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/><rect x="-9.5" y="-2.2" width="19" height="4.4" rx="2.2" fill="#fafafa"/><circle cx="8.3" cy="-15" r="2.6" fill="#fafafa"/></g>`;
+  const ENFEITES_NATAL = [
+    `<svg viewBox="0 0 52 52"><rect x="9" y="20" width="34" height="26" rx="4" fill="var(--lime)"/><rect x="7" y="14" width="38" height="9" rx="3" fill="#c5ee2f"/><rect x="23" y="14" width="6" height="32" fill="#d32f2f"/><rect x="7" y="17" width="38" height="3.5" fill="#b71c1c" opacity=".35"/>
+      <path d="M26 14 C20 4 12 8 17 13 Z M26 14 C32 4 40 8 35 13 Z" fill="#d32f2f"/><circle cx="26" cy="14" r="3" fill="#b71c1c"/></svg>`,
+    `<svg viewBox="0 0 52 52"><path d="M26 4 v6" stroke="#c9a227" stroke-width="2"/><rect x="21" y="8" width="10" height="6" rx="1.5" fill="#e0b73a"/><circle cx="26" cy="31" r="17" fill="#d32f2f"/>
+      <path d="M10 28 Q26 36 42 28" stroke="#ffd54a" stroke-width="2.4" fill="none"/><path d="M11 35 Q26 42 41 35" stroke="#fafafa" stroke-width="1.6" fill="none" opacity=".8"/><ellipse cx="19" cy="23" rx="4" ry="6" fill="#ff8a80" opacity=".6"/></svg>`,
+    `<svg viewBox="0 0 52 52"><path d="M20 47 V18 C20 8 36 8 36 18 V21" stroke="#fafafa" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M20 47 V18 C20 8 36 8 36 18 V21" stroke="#e53935" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/></svg>`,
+    `<svg viewBox="0 0 52 52"><g transform="translate(2.5 6) scale(.9)"><circle cx="26" cy="36" r="12" fill="#f5f8fb"/><circle cx="26" cy="18" r="8.5" fill="#f5f8fb"/><path d="M17 25 h18 l-2 4 h-14 z" fill="#d32f2f"/><path d="M31 26 l4 9" stroke="#d32f2f" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="18.5" y="6" width="15" height="3" rx="1" fill="#222"/><rect x="21" y="-1" width="10" height="8" rx="1.5" fill="#222"/>
+      <circle cx="23" cy="16.5" r="1.2" fill="#222"/><circle cx="29" cy="16.5" r="1.2" fill="#222"/><path d="M26 19 l6 1.6 l-6 1.2 z" fill="#ff8f2b"/>
+      <circle cx="26" cy="33" r="1.4" fill="#222"/><circle cx="26" cy="39" r="1.4" fill="#222"/></g></svg>`,
+    `<svg viewBox="0 0 52 52"><rect x="22" y="42" width="8" height="7" rx="1.5" fill="#7a4a24"/><path d="M26 6 L40 24 H33 L44 38 H8 L19 24 H12 Z" fill="#2e7d32"/><path d="M26 6 L40 24 H33 L44 38 H26 Z" fill="#1b5e20" opacity=".45"/>
+      <path d="M15 33 Q26 37 37 31 M18 22 Q26 25 33 21" stroke="#ffd54a" stroke-width="1.6" fill="none"/><circle cx="20" cy="30" r="2" fill="#e53935"/><circle cx="31" cy="27" r="2" fill="var(--lime)"/><circle cx="25" cy="18" r="1.8" fill="#4fc3f7"/><circle cx="34" cy="35" r="2" fill="#4fc3f7"/>
+      <path d="M26 1 l1.8 3.8 l4.2 .6 l-3 2.9 l.7 4.2 l-3.7 -2 l-3.7 2 l.7 -4.2 l-3 -2.9 l4.2 -.6 z" fill="#ffd54a"/></svg>`,
+    `<svg viewBox="0 0 52 52"><path d="M26 4 l6 13 l14 2 l-10 10 l2.5 14 l-12.5 -7 l-12.5 7 l2.5 -14 l-10 -10 l14 -2 z" fill="#ffd54a"/><path d="M26 4 l6 13 l14 2 l-10 10 l2.5 14 l-12.5 -7 z" fill="#f2b705" opacity=".6"/></svg>`
+  ];
+  const cssNatal = `
+  .fr-neve{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+  .fr-neve i{position:absolute;top:-4vh;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.6);animation:fr-neve linear infinite,fr-neve-x ease-in-out infinite alternate}
+  .fr-neve i.k{background:none;box-shadow:none;color:#fff;line-height:1;text-shadow:0 0 6px rgba(190,225,255,.8)}
+  @keyframes fr-neve{to{top:104vh}}
+  @keyframes fr-neve-x{from{margin-left:-16px}to{margin-left:16px}}
+  .fr-pisca{position:absolute;left:0;right:0;bottom:-15px;height:20px;pointer-events:none;z-index:31}
+  .fr-pisca.solto{position:fixed;top:0;bottom:auto}
+  .fr-pisca svg{width:100%;height:100%;display:block}
+  .fr-pisca .lp{animation:fr-pisca 1.6s ease-in-out infinite}
+  .fr-pisca .lp:nth-child(3n+1){animation-delay:-.55s}.fr-pisca .lp:nth-child(3n+2){animation-delay:-1.1s}
+  @keyframes fr-pisca{0%,100%{opacity:1}50%{opacity:.25}}
+  .fr-natal .plan,.fr-natal .ficha{background-image:radial-gradient(ellipse 34px 12px at 8% 0,#eef4fa 98%,transparent),radial-gradient(ellipse 46px 14px at 30% 0,#f6f9fc 98%,transparent),radial-gradient(ellipse 30px 10px at 52% 0,#eef4fa 98%,transparent),radial-gradient(ellipse 50px 15px at 76% 0,#f6f9fc 98%,transparent),radial-gradient(ellipse 30px 11px at 97% 0,#eef4fa 98%,transparent);background-repeat:no-repeat}
+  .fr-natal .plan .tg{margin-top:10px}
+  @media (prefers-reduced-motion: reduce){.fr-neve,.fr-pisca .lp{animation:none}.fr-neve{display:none}}`;
+  function montarNatal(){
+    if(!NATAL) return;
+    document.documentElement.classList.add("fr-natal");
+    const st = document.createElement("style"); st.textContent = cssNatal; document.head.appendChild(st);
+    // neve caindo no site todo (atrás dos cabeçalhos e janelas, sem bloquear cliques)
+    let h = ""; const n = innerWidth < 700 ? 34 : 60;
+    for(let i = 0; i < n; i++){ const z = .35 + Math.random()*.8, k = Math.random() < .22;
+      h += `<i${k ? ' class="k"' : ""} style="left:${(Math.random()*100).toFixed(1)}%;${k ? `font-size:${10 + 8*z | 0}px` : `width:${2 + 4*z | 0}px;height:${2 + 4*z | 0}px`};opacity:${(.35 + .45*z).toFixed(2)};animation-duration:${(9 + 10/z*Math.random() + 4).toFixed(1)}s,${(2.5 + Math.random()*3).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s,-${(Math.random()*3).toFixed(1)}s">${k ? "❄" : ""}</i>`; }
+    const nv = document.createElement("div"); nv.className = "fr-neve"; nv.setAttribute("aria-hidden", "true"); nv.innerHTML = h; document.body.appendChild(nv);
+    // pisca-pisca pendurado embaixo do cabeçalho
+    const cores = ["#ff3b3b", "#ffd54a", "#d4ff3a", "#4fc3f7", "#ff7ad9"], N = 26;
+    let fio = `<path d="M0 3 ${Array.from({length: N}, (_, i) => `Q${(i + .5)*100/N} 9 ${(i + 1)*100/N} 3`).join(" ")}" stroke="#2b3a24" stroke-width=".5" fill="none" vector-effect="non-scaling-stroke"/>`;
+    let luzes = ""; for(let i = 0; i < N; i++){ const x = (i + .5)*100/N, c = cores[i % cores.length];
+      luzes += `<g class="lp"><rect x="${x - .35}" y="5.2" width=".7" height="2" fill="#3a4a30"/><ellipse cx="${x}" cy="11" rx=".75" ry="4" fill="${c}"/><ellipse cx="${x}" cy="11" rx="1.8" ry="6" fill="${c}" opacity=".25"/></g>`; }
+    const pc = document.createElement("div"); pc.className = "fr-pisca"; pc.setAttribute("aria-hidden", "true");
+    pc.innerHTML = `<svg viewBox="0 0 100 20" preserveAspectRatio="none">${fio}${luzes}</svg>`;
+    // gorrinho no selo FR do topo
+    const lg = document.querySelector(".logo i");
+    if(lg){ lg.style.position = "relative"; lg.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 60 44" aria-hidden="true" style="position:absolute;left:15px;top:-15px;width:30px;transform:rotate(20deg);pointer-events:none"><path d="M8 34 C10 18 24 6 44 4 C40 12 44 22 46 34 Z" fill="#d32f2f"/><rect x="4" y="30" width="46" height="10" rx="5" fill="#fafafa"/><circle cx="46" cy="5" r="5.5" fill="#fafafa"/></svg>`); }
+    const hd = document.querySelector("header");
+    if(hd){ if(getComputedStyle(hd).position === "static") hd.style.position = "relative"; hd.appendChild(pc); } else { pc.classList.add("solto"); document.body.appendChild(pc); }
+  }
+
   // corrida: personagens surgem em lugares aleatórios da tela e correm até o outro lado,
   // na horizontal (esquerda/direita) ou na vertical (de baixo para cima e de cima para baixo, "correndo na parede")
   function corrida(voando){
@@ -309,7 +369,7 @@
       }
       const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       el.setAttribute("class", "fr-bicho vai fr-" + nome); el.setAttribute("viewBox", "0 0 54 54"); el.setAttribute("aria-hidden", "true");
-      el.innerHTML = c.svg; document.body.appendChild(el);
+      el.innerHTML = NATAL && GORRO_POS[nome] ? c.svg.replace(/<\/g>\s*$/, gorro(...GORRO_POS[nome]) + "</g>") : c.svg; document.body.appendChild(el);
       el.addEventListener("animationend", e => { if(e.animationName === "fr-amassa") el.classList.remove("pousa"); });
       lista.push(Object.assign(r, {el, base, vel: base, a: 0, va: 0, noChao: true, giro: 0, gira: 0, caido: 0, prox: 1 + Math.random() * 2}));
     }
@@ -373,6 +433,7 @@
   function montar(){
     const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     if(VITRINE) document.documentElement.classList.add("fr-vitrine");
+    montarNatal();
     const voando = dvd(2);
     const corre = corrida(voando);
     if(VITRINE) return; // na vitrine não tem troca de cor
