@@ -103,6 +103,11 @@ section{padding:56px 0 8px}
 .price .v{font-size:44px;font-weight:800;line-height:1;color:var(--acc)}
 .price .v small{font-size:18px;color:var(--tx);margin-right:4px}
 .price .per{font-size:13px;color:var(--mut);margin-top:4px}
+.price .per.eq{color:var(--tx);font-weight:600}
+.plan.rec{border:2px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.plan .recb{position:relative;z-index:2;align-self:flex-start;margin-bottom:-4px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--tx);color:var(--bg)}
+.renova{margin:16px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:14.5px}
+.renova b{color:var(--tx)}
 /* Black Friday: fila de espera com preços escondidos até a abertura */
 .price .v.lk{font-size:30px;color:var(--tx)}
 .bf{margin-top:22px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;max-width:520px}
@@ -250,6 +255,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
 <section id="planos"><div class="wrap">
   <div class="sh"><h2>Planos de consultoria</h2><p>Acompanhamento online com treino no app MFIT. Ciclos de 60 dias.</p></div>
   <div class="grid" id="g-consult"></div>
+  <p class="renova" id="renova-note"></p>
 </div></section>
 
 <section id="ficha"><div class="wrap">
@@ -269,14 +275,10 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
 </div></section>
 
 <section id="avulsos"><div class="wrap">
-  <div class="sh"><span class="tag or">Programas femininos</span><h2 style="margin-top:12px">Comece por um programa de 30 dias</h2><p>Pagamento único, sem mensalidade. Quem faz o programa ganha desconto na primeira consultoria.</p></div>
+  <div class="sh"><span class="tag or">Comece por aqui</span><h2 style="margin-top:12px">Programas de 30 dias</h2><p>Pagamento único, sem mensalidade. Quem faz o programa ganha desconto na primeira consultoria.</p></div>
   <div class="grid" id="g-avulso"></div>
 </div></section>
 
-<section id="extras" class="hidden"><div class="wrap">
-  <div class="sh"><h2>Mais programas</h2><p>Programas fechados da equipe FR.</p></div>
-  <div class="grid" id="g-extras"></div>
-</div></section>
 
 <section id="nplanos" class="hidden"><div class="wrap">
   <div class="sh"><h2>Planos das nutricionistas</h2><p>Planos alimentares e acompanhamentos montados pelas nossas nutris parceiras.</p></div>
@@ -310,9 +312,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
 /* ===== Valores padrão (usados quando o painel ainda não foi salvo ou não carrega) ===== */
 const DEFAULTS = {
   consultoria: 200, consultoriaNovoNormal: 250, consultoriaPromo: 150, consultoriaNovo: 150, descRenovaCombo: 30,
-  nutri: 250, comboPromo: 250, trimestralPromo: 240,
+  nutri: 250, comboPromo: 250, trimestralPromo: 0, evolucao: 0, evolucaoPromo: 0,
   convite: 200, conviteAte: "2026-12-31",
-  promoNome: "Black Friday", promoAte: "2026-12-31",
+  promoNome: "Condição de fim de ano", promoAte: "2026-12-31",
   avulso: 67, avulsoGuia: 80,
   semi: 300, ficha: 60,
   descConsult: 20, descCombo: 30,
@@ -325,7 +327,7 @@ const igUrl = u => "https://instagram.com/" + encodeURIComponent(u);
 let NUTRIS = [{id:"fabiola", nome:"Fabíola Amorim", foto:"img/fabiola.jpg",
   bio:"Atuação em emagrecimento, hipertrofia, nutrição clínica e esportiva, com estratégias individualizadas e baseadas em evidências científicas. Foco em resultados, composição corporal, desempenho físico e saúde.",
   formacao:["Graduada em Nutrição","Pós-graduada em Nutrição Clínica em Patologias","Mestranda em Saúde Coletiva pela UFJF"]}];
-const ITENS_PROG = "30 dias de treino no app MFIT\nOpcional: guia alimentar da nutri\nAté 30% off na 1ª consultoria";
+const ITENS_PROG = "30 dias de treino no app MFIT\nOpcional: guia alimentar da nutri";
 let EXTRA = [
   {slug:"gluteo", nome:"Base de Glúteo", descricao:"Glúteos e posteriores, com progressão de carga em 4 semanas.", itens:ITENS_PROG, preco:67, periodo:"programa de 30 dias", tem_guia:true, preco_guia:80, secao:"feminino"},
   {slug:"abdomen", nome:"Base de Abdômen", descricao:"Core e abdômen: estabilidade, força e definição.", itens:ITENS_PROG, preco:67, periodo:"programa de 30 dias", tem_guia:true, preco_guia:80, secao:"feminino"},
@@ -337,6 +339,10 @@ let db = null, cfgVersion = null;
 const brl = n => "R$ " + Number(n).toLocaleString("pt-BR",{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2});
 const fmtD = s => s ? s.split("-").reverse().slice(0,2).join("/") : "";
 const ativo = ate => { if(!ate) return false; const e = new Date(ate+"T23:59:59"); return new Date() <= e; };
+const porMesDia = (v, dias) => `equivale a ${brl(Math.round(v/dias*30*100)/100)}/mês · ${brl(Math.round(v/dias*100)/100)} por dia`;
+const renovaCombo = () => Math.round((C.consultoria + C.nutri) * (100 - C.descRenovaCombo)) / 100; // preço de aluno do Treino + Nutri
+const evoValor = promo => { const fixo = promo ? (C.evolucaoPromo || C.evolucao) : C.evolucao; return fixo > 0 ? fixo : (promo ? C.comboPromo : C.consultoria + C.nutri) + renovaCombo(); };
+const descProg = () => `Depois do programa: ${C.descConsult}% off no Treino ou ${C.descCombo}% off no Treino + Nutri (1º ciclo)`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* ===== Black Friday: até abrir, a vitrine não mostra preços e o botão leva para a fila de espera ===== */
 const abreEm = () => { const v = String(C.bfAbre||DEFAULTS.bfAbre); const d = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(v) ? v : v + (v.length===16?":00":"") + "-03:00"); return isNaN(d) ? 0 : d.getTime(); };
@@ -415,39 +421,42 @@ function render(){
   }
 
   const ARTE = k => (window.FR_ARTES && window.FR_ARTES[k]) ? `<div class="arte">${window.FR_ARTES[k]}</div>` : "";
-  const card = (o) => `<div class="plan ${o.cls}">${ARTE(o.arte)}${o.bg?`<img class="bg" src="${o.bg}" alt="">`:""}
+  const card = (o) => `<div class="plan ${o.cls}${o.rec?" rec":""}">${o.rec?`<span class="recb">⭐ Recomendado</span>`:""}${ARTE(o.arte)}${o.bg?`<img class="bg" src="${o.bg}" alt="">`:""}
     <span class="tg">${o.tag}</span><h3>${o.nome}</h3><ul>${o.itens.filter(i=>!(travado() && /R\$|\d+% off/.test(i))).map(i=>`<li>${i}</li>`).join("")}</ul>${o.nao?`<div class="nao"><b>Não inclui:</b> ${o.nao}</div>`:""}
     ${travado() ? `<div class="price"><div class="de">Black Friday</div><div class="v lk">🔒 ${abreTxt()}</div><div class="per">Preço liberado na abertura. Entre na fila para receber primeiro.</div></div>
     <button class="btn block" data-fila="${esc(String(o.nome).replace(/<[^>]*>/g,""))}">Entrar na fila de espera</button></div>` : `<div class="price">${o.de?`<div class="de">De <s>${brl(o.de)}</s> por</div>`:`<div class="de">${o.pre||"&nbsp;"}</div>`}
-    <div class="v"><small>R$</small>${Number(o.v).toLocaleString("pt-BR")}</div><div class="per">${o.per}</div></div>
+    <div class="v"><small>R$</small>${Number(o.v).toLocaleString("pt-BR")}</div><div class="per">${o.per}</div>${o.dias?`<div class="per eq">${porMesDia(o.v, o.dias)}</div>`:""}</div>
     <button class="btn block" data-open="${o.id}">${o.cta||"Montar meu plano"}</button></div>`}`;
 
+  const cpv = promo? C.consultoriaPromo : C.consultoria, cbv = promo? C.comboPromo : combo, ev = evoValor(promo);
   const cards = [
-    C.mostrarConsultoria===false ? null : {id:"consultoria", cls:"lime", arte:"consultoria", bg:"img/fr-frente.webp", tag: promo? C.promoNome : "Consultoria", nome:"Consultoria Online",
+    C.mostrarConsultoria===false ? null : {id:"consultoria", cls:"lime", arte:"consultoria", bg:"img/fr-frente.webp", tag: promo? C.promoNome : "Consultoria online", nome:"Treino",
      itens:["Treino montado pra você no app MFIT","Avaliação presencial com o Personal","Avaliação online e anamnese completas","Suporte e correção no WhatsApp"],
-     nao: incluiDe("consultoria").curto,
-     de: promo? C.consultoria:null, v: promo? C.consultoriaPromo : C.consultoria, pre: promo?null:"A partir de", per: promo? (C.consultoriaNovo && C.consultoriaNovo !== C.consultoriaPromo ? `para alunos que renovarem até ${fmtD(C.promoAte)} · ${brl(C.consultoriaNovo)} para quem está começando · ciclo de 60 dias` : `para todos até ${fmtD(C.promoAte)}, alunos novos e renovação · ciclo de 60 dias`) : "por ciclo de 60 dias"},
-    C.mostrarCombo===false ? null : {id:"combo", cls:"lime", arte:"combo", bg:"img/fr-barra.webp", tag: promo? C.promoNome : "Mais completo", nome:"Consultoria + Nutri",
-     itens:["Tudo da consultoria","Avaliação presencial","Avaliação de treino (1 treino)","Plano alimentar com a nutricionista que você escolher","2 atualizações do plano alimentar no ciclo",`Após 60 dias: renove com ${C.descRenovaCombo}% off sobre ${brl(combo)}`],
-     de: combo, v: promo? C.comboPromo : combo, per: promo? `pagando até ${fmtD(C.promoAte)} · ciclo de 60 dias` : `R$ ${C.consultoria} da consultoria + R$ ${C.nutri} da nutri`},
+     nao: incluiDe("consultoria").curto, dias:60,
+     de: promo? C.consultoria:null, v: cpv, pre: promo?null:"Ciclo de 60 dias", per: promo? `ciclo de 60 dias · para todos até ${fmtD(C.promoAte)}` : "ciclo de 60 dias · renovação pelo preço de aluno"},
+    C.mostrarCombo===false ? null : {id:"combo", cls:"lime", arte:"combo", bg:"img/fr-barra.webp", tag: promo? C.promoNome : "Treino + Nutri", nome:"Treino + Nutri", rec:true,
+     itens:["Tudo do Treino","Avaliação de treino (1 treino)","Plano alimentar com a nutricionista que você escolher","2 atualizações do plano alimentar no ciclo",`Renovação pelo preço de aluno: ${brl(renovaCombo())}`],
+     dias:60, de: promo? combo:null, v: cbv, pre: promo?null:"Ciclo de 60 dias", per: promo? `ciclo de 60 dias · pagando até ${fmtD(C.promoAte)}` : "ciclo de 60 dias"},
+    C.mostrarCombo===false || C.mostrarEvolucao===false ? null : {id:"evolucao", cls:"lime", arte:"combo", bg:"img/fr-frente.webp", tag:"Evolução 120 dias", nome:"Evolução 120 dias",
+     itens:["Treino + Nutri por 2 ciclos de 60 dias",`2º ciclo já no preço de aluno (${brl(renovaCombo())})`,"Treino e plano alimentar renovados no dia 61, sem pausa","Pagamento único"],
+     dias:120, v: ev, pre:"120 dias", per: "2 ciclos de 60 dias", cta:"Quero 120 dias"},
   ].filter(Boolean);
-  if(conv && C.mostrarConvite!==false) cards.push({id:"convite", cls:"or", arte:"convite", bg:"img/fr-barra.webp", tag:"Convite de aluno · 100% online", nome:"Consultoria + Nutri Online",
-     itens:["<b>100% online: sem avaliação presencial</b>","Para quem foi indicado por um aluno","Avaliação online e anamnese completas","Treino no MFIT e plano alimentar com a nutri"],
-     nao: incluiDe("convite").curto,
-     de: combo, v: C.convite, per:`1º ciclo de 60 dias · convite até ${fmtD(C.conviteAte)}`, cta:"Tenho um convite"});
   document.getElementById("g-consult").innerHTML = cards.map(card).join("");
+  document.getElementById("renova-note").innerHTML = `🔁 <b>Já é aluno?</b> Renovando até o dia 55 do ciclo, você mantém o preço de aluno (Treino ${brl(C.consultoria)} · Treino + Nutri ${brl(renovaCombo())}) e o treino novo fica pronto no dia 61, sem pausa.`;
   document.getElementById("semi-v").innerHTML = `<small>R$</small>${Number(C.semi).toLocaleString("pt-BR")}`;
   document.getElementById("ficha-v").textContent = Number(C.ficha).toLocaleString("pt-BR");
 
   const gcard = p => card({id:"pl-"+p.slug, cls: p.secao==="nutri" ? "lime" : "or", arte: (window.FR_ARTES && window.FR_ARTES[p.slug]) ? p.slug : (p.secao==="nutri" ? "nutri" : "halter"), bg: p.secao==="feminino" ? "img/fr-palco.webp" : "",
      tag: p.secao==="nutri" ? "Com " + esc(p.nutri_nome||"nutri parceira") : (p.secao==="feminino" ? "Programa feminino" : "Programa"),
      nao: p.secao==="nutri" ? "" : incluiDe("programa").curto,
-     nome: esc(p.nome), itens: [p.descricao, ...String(p.itens||"").split("\n")].map(s=>(s||"").trim()).filter(Boolean).slice(0,4).map(esc),
+     nome: esc(p.nome), itens: [p.descricao, ...String(p.itens||"").split("\n")].map(s=>(s||"").trim()).filter(s => s && !(p.secao!=="nutri" && /% off/i.test(s))).slice(0, p.secao==="nutri" ? 4 : 3).map(esc).concat(p.secao==="nutri" ? [] : [descProg()]),
      de: p.preco_de && p.preco_de>p.preco ? p.preco_de : null, pre:"Por apenas", v:p.preco,
      per: esc(p.periodo||"") + (p.tem_guia && p.preco_guia ? ` · ${brl(p.preco_guia)} com guia alimentar` : ""), cta:"Quero este plano"});
   const sec = (s, gid, wid) => { const l = EXTRA.filter(p=>p.secao===s); document.getElementById(gid).innerHTML = l.map(gcard).join(""); if(wid) document.getElementById(wid).classList.toggle("hidden", !l.length); return l.length; };
-  const nf = sec("feminino","g-avulso"); document.getElementById("avulsos").classList.toggle("hidden", !nf);
-  sec("programas","g-extras","extras"); sec("nutri","g-nplanos","nplanos");
+  // Comece por aqui: todos os programas de 30 dias juntos (femininos primeiro)
+  const progs = EXTRA.filter(p=>p.secao==="feminino").concat(EXTRA.filter(p=>p.secao==="programas"));
+  document.getElementById("g-avulso").innerHTML = progs.map(gcard).join(""); document.getElementById("avulsos").classList.toggle("hidden", !progs.length);
+  sec("nutri","g-nplanos","nplanos");
   document.getElementById("g-nutris").innerHTML = NUTRIS.map(n => `<div class="nutri"><img src="${esc(n.foto)}" alt="${esc(n.nome)}">
     <div class="info"><h3>${esc(n.nome)}</h3><div class="role">Nutricionista parceira</div>${n.insta ? `<a class="ig-btn" href="${igUrl(n.insta)}" target="_blank" rel="noopener">${IG} @${esc(n.insta)}</a>` : ""}<p class="mut" style="margin:8px 0 0;font-size:14px">${esc(n.bio)}</p>
     <ul>${n.formacao.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div></div>`).join("") + `<a class="soon" href="nutri.html" style="display:block;text-decoration:none">É nutricionista? Seja parceira da Família FR →</a>`;
@@ -458,7 +467,7 @@ let S = {};
 function open(id){
   if(travado()){ entrarNaFila(); return; } // preços ainda escondidos: vai para a fila
   const pre = [REF, COM].find(x => x && NUTRIS.some(n=>n.id===x));
-  S = {id: id==="trimestral" ? "consultoria" : id, tri: id==="trimestral", privado: id==="trimestral", aluno: "", nutri: pre || NUTRIS[0].id, guia: false, comNutri: id==="combo"||id==="convite"};
+  S = {id: id==="trimestral" ? "consultoria" : id==="evolucao" ? "combo" : id, evo: id==="evolucao", tri: id==="trimestral", privado: id==="trimestral", aluno: "", nutri: pre || NUTRIS[0].id, guia: false, comNutri: id==="combo"||id==="convite"||id==="evolucao"};
   if(id.startsWith("pl-")){ S.programa = id.slice(3); const p = plano(S.programa); if(p && p.nutri_slug) S.nutri = p.nutri_slug; }
   // link do FR com nutri escolhida (?com=): o plano já abre com a nutri incluída
   if(COM && pre === COM && !REF){ if(id==="consultoria") S.comNutri = true; if(id.startsWith("pl-")) S.guia = true; }
@@ -479,7 +488,8 @@ function calc(){
   if(S.id==="consultoria"||S.id==="combo"){
     const renova = promo; // Black Friday vale para todos (novos e quem já é cliente)
     if(S.tri && S.privado && triOk()) return {nome:`Consultoria Trimestral (${C.promoNome})`, v: C.trimestralPromo, de: null, per:`90 dias · ${brl(Math.round(C.trimestralPromo/3))}/mês`};
-    if(S.comNutri) return {nome:"Consultoria + Nutri"+(renova?` (${C.promoNome})`:""), v: renova? C.comboPromo : combo, de: combo, per:"por ciclo de 60 dias"};
+    if(S.evo) return {nome:"Evolução 120 dias (Treino + Nutri, 2 ciclos)", v: evoValor(renova), de: null, per:"120 dias, 2 ciclos de 60"};
+    if(S.comNutri) return {nome:"Consultoria + Nutri"+(renova?` (${C.promoNome})`:""), v: renova? C.comboPromo : combo, de: renova? combo : null, per:"por ciclo de 60 dias"};
     const vc = !renova ? (S.aluno==="nao" ? (C.consultoriaNovoNormal||C.consultoria) : C.consultoria) : (S.aluno==="nao" ? (C.consultoriaNovo||C.consultoriaPromo) : C.consultoriaPromo);
     return {nome:"Consultoria Online"+(renova?` (${C.promoNome}${S.aluno==="nao"?", cliente novo":S.aluno==="sim"?", aluno":""})`:""), v: vc, de: renova? C.consultoria:null, per:"por ciclo de 60 dias"};
   }
@@ -502,26 +512,27 @@ function perguntaCliente(promo){
 }
 /* O que cada plano inclui e não inclui (aparece na janela do plano e, resumido, no cartão) */
 function incluiDe(tipo){
-  const prog = { si:["30 dias de treino pronto no app MFIT, com progressão","Suporte no WhatsApp","Guia alimentar da nutri (opcional, por " + brl(C.avulsoGuia||80) + ")",`Até ${C.descCombo}% off na 1ª consultoria`],
+  const prog = { si:["30 dias de treino pronto no app MFIT, com progressão","Suporte no WhatsApp","Guia alimentar da nutri (opcional, por " + brl(C.avulsoGuia||80) + ")",descProg()],
     no:["Treino individualizado (o programa é o mesmo para todos)","Anamnese e avaliação","Plano alimentar individual"], curto:"treino individual, avaliação e plano alimentar individual" };
   return ({
     consultoria: { si:["Treino montado pra você no app MFIT","Avaliação presencial com o Personal","Avaliação online e anamnese completas","Suporte e correção no WhatsApp","Atualização do treino no ciclo de 60 dias"],
       no:["Plano alimentar e nutricionista","Avaliação de treino presencial"], curto:"plano alimentar e nutricionista" },
-    combo: { si:["Tudo da Consultoria Online","Avaliação presencial","Avaliação de treino (1 treino)","Plano alimentar com a nutricionista que você escolher","2 atualizações do plano alimentar no ciclo",`Renovação com ${C.descRenovaCombo}% off após 60 dias`], no:[] },
+    combo: { si:["Tudo da Consultoria Online","Avaliação presencial","Avaliação de treino (1 treino)","Plano alimentar com a nutricionista que você escolher","2 atualizações do plano alimentar no ciclo",`Renovação pelo preço de aluno: ${brl(renovaCombo())}`], no:[] },
+    evolucao: { si:["Treino + Nutri por 2 ciclos de 60 dias (120 dias)","Avaliação presencial e avaliação de treino","Plano alimentar com a nutricionista que você escolher, com 2 atualizações por ciclo",`2º ciclo já no preço de aluno (${brl(renovaCombo())})`,"Treino e plano alimentar renovados no dia 61, sem pausa","Suporte no WhatsApp durante os 120 dias"], no:[] },
     convite: { si:["Avaliação online e anamnese completas","Treino montado pra você no app MFIT","Plano alimentar com a nutricionista","2 atualizações do treino no ciclo","Suporte no WhatsApp"],
       no:["Avaliação presencial","Avaliação de treino presencial"], curto:"avaliação presencial" },
     semi: { si:["Tudo da Consultoria Online","Avaliação física presencial no início e no fim do ciclo","Treino presencial com o FR a cada 15 dias, aos sábados","Periodização no app MFIT ajustada a cada encontro","Avaliação de treino e correção de execução","Suporte direto no WhatsApp"], no:[] },
     ficha: { si:["Ficha periodizada nova todo mês no app MFIT","Montada para os aparelhos da sua academia","Progressão de um mês para o outro"], no:["Avaliação presencial","Acompanhamento individual e suporte no WhatsApp","Plano alimentar"] },
     programa: prog })[tipo] || null;
 }
-const tipoDoPlano = () => S.id==="semi" ? "semi" : S.id==="ficha" ? "ficha" : S.id==="convite" ? "convite" : (S.id==="consultoria"||S.id==="combo") ? (S.comNutri ? "combo" : "consultoria") : (S.id.startsWith("pl-") && (plano(S.programa)||{}).secao !== "nutri" ? "programa" : null);
+const tipoDoPlano = () => S.id==="semi" ? "semi" : S.id==="ficha" ? "ficha" : S.id==="convite" ? "convite" : (S.id==="consultoria"||S.id==="combo") ? (S.evo ? "evolucao" : S.comNutri ? "combo" : "consultoria") : (S.id.startsWith("pl-") && (plano(S.programa)||{}).secao !== "nutri" ? "programa" : null);
 function blocoInclui(){
   const t = tipoDoPlano(), d = t && incluiDe(t); if(!d) return "";
   return `<div class="inc"><div class="si"><div class="h">O que inclui</div><ul>${d.si.map(i=>`<li>${i}</li>`).join("")}</ul></div>${d.no.length?`<div class="no"><div class="h">Não inclui</div><ul>${d.no.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div>`;
 }
 /* Cupom de aluno: só dá nome ao desconto que a promoção já dá (o preço final não muda) */
 const normCupom = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-const cupomCabe = () => C.cupomAtivo !== false && !!normCupom(C.cupom) && (S.id==="consultoria"||S.id==="combo") && !S.tri;
+const cupomCabe = () => C.cupomAtivo !== false && !!normCupom(C.cupom) && (S.id==="consultoria"||S.id==="combo") && !S.tri && !S.evo;
 // Cupom geral (painel) ou cupom pessoal de aluno aprovado (tabela fr_cupons, conferido pela função fr_cupom_validar)
 const cupomValido = () => { const c = normCupom(S.cupom); if(!c) return null; if(c === normCupom(C.cupom)) return { codigo: c, dono: null }; return S.cupomInfo && S.cupomInfo.codigo === c ? S.cupomInfo : null; };
 async function conferirCupom(){
@@ -541,9 +552,10 @@ function drawSheet(){
     h += perguntaCliente(promo);
     const renova = promo; // Black Friday vale para todos (novos e quem já é cliente)
     h += `<div class="fld"><span class="lb">Plano</span><div class="opts">
-      <label class="opt"><input type="radio" name="comNutri" value="0" ${!S.comNutri&&!S.tri?"checked":""}><span class="t"><b>Só consultoria · 60 dias</b><span>Treino no MFIT + avaliação presencial com o Personal + suporte${renova?(C.consultoriaNovo && C.consultoriaNovo !== C.consultoriaPromo ? ` · ${brl(C.consultoriaPromo)} renovando, ${brl(C.consultoriaNovo)} cliente novo` : ` · ${brl(C.consultoriaPromo)} para todos`):(C.consultoriaNovoNormal>C.consultoria?` · ${brl(C.consultoria)} aluno, ${brl(C.consultoriaNovoNormal)} cliente novo`:"")}</span></span><span class="p">${brl(!renova?(S.aluno==="nao"?(C.consultoriaNovoNormal||C.consultoria):C.consultoria):(S.aluno==="nao"?(C.consultoriaNovo||C.consultoriaPromo):C.consultoriaPromo))}</span></label>
+      <label class="opt"><input type="radio" name="comNutri" value="0" ${!S.comNutri&&!S.tri?"checked":""}><span class="t"><b>Treino · 60 dias</b><span>Treino no MFIT + avaliação presencial com o Personal + suporte${renova?(C.consultoriaNovo && C.consultoriaNovo !== C.consultoriaPromo ? ` · ${brl(C.consultoriaPromo)} renovando, ${brl(C.consultoriaNovo)} cliente novo` : ` · ${brl(C.consultoriaPromo)} para todos`):(C.consultoriaNovoNormal>C.consultoria?` · ${brl(C.consultoria)} aluno, ${brl(C.consultoriaNovoNormal)} cliente novo`:"")}</span></span><span class="p">${brl(!renova?(S.aluno==="nao"?(C.consultoriaNovoNormal||C.consultoria):C.consultoria):(S.aluno==="nao"?(C.consultoriaNovo||C.consultoriaPromo):C.consultoriaPromo))}</span></label>
       ${triOk()&&S.privado?`<label class="opt"><input type="radio" name="comNutri" value="t" ${S.tri?"checked":""}><span class="t"><b>Só consultoria · trimestral (90 dias)</b><span>${C.promoNome}: ${brl(Math.round(C.trimestralPromo/3))}/mês, pagamento único</span></span><span class="p">${brl(C.trimestralPromo)}</span></label>`:""}
-      <label class="opt"><input type="radio" name="comNutri" value="1" ${S.comNutri?"checked":""}><span class="t"><b>Consultoria + Nutri</b><span>Avaliação presencial + avaliação de treino + plano alimentar com 2 atualizações</span></span><span class="p">${brl(renova?C.comboPromo:combo)}</span></label></div></div>`;
+      <label class="opt"><input type="radio" name="comNutri" value="1" ${S.comNutri&&!S.evo?"checked":""}><span class="t"><b>Treino + Nutri · 60 dias ⭐</b><span>Avaliação presencial + avaliação de treino + plano alimentar com 2 atualizações</span></span><span class="p">${brl(renova?C.comboPromo:combo)}</span></label>
+      ${C.mostrarEvolucao===false?"":`<label class="opt"><input type="radio" name="comNutri" value="e" ${S.evo?"checked":""}><span class="t"><b>Evolução 120 dias</b><span>Treino + Nutri por 2 ciclos, o 2º já no preço de aluno · pagamento único</span></span><span class="p">${brl(evoValor(renova))}</span></label>`}</div></div>`;
     if(S.comNutri) h += `<div class="fld"><span class="lb">Nutricionista</span><div class="opts">${nutriOpts}</div></div>`;
   }
   if(S.id==="convite"){
@@ -582,10 +594,12 @@ function drawSheet(){
     ${treinador() && !isAv?`<div class="row"><span class="mut">Treinador</span><span>${esc(treinador().nome)}</span></div>`:""}
     ${cupomR?`<div class="row"><span class="mut">Valor normal</span><span>${brl(cupomR.de)}</span></div><div class="row"><span class="mut">Cupom ${esc(cupomR.codigo)} · ${cupomR.pct}% off</span><b style="color:var(--acc,var(--lime))">−${brl(cupomR.valor)}</b></div>`:""}
     <div class="tot"><span class="mut">${!cupomR&&r.de&&r.de>r.v?`<s>${brl(r.de)}</s>`:""} ${r.per}</span><b>${brl(r.v)}</b></div>
-    ${(S.id==="consultoria"||S.id==="combo") && S.comNutri?`<div class="note">📍 Inclui avaliação presencial e avaliação de treino (1 treino).<br>🔁 Após 60 dias, renove com ${C.descRenovaCombo}% de desconto sobre ${brl(combo)} (fica ${brl(Math.round(combo*(100-C.descRenovaCombo))/100)}).</div>`:""}
-    ${(S.id==="consultoria"||S.id==="combo") && !S.comNutri?`<div class="note">📍 Inclui avaliação presencial com o Personal.</div>`:""}
+    ${(d => d ? `<div class="note" style="margin-top:4px">${porMesDia(r.v, d)}</div>` : "")(S.id==="semi"||S.id==="convite"||((S.id==="consultoria"||S.id==="combo")&&!S.tri) ? (S.evo?120:60) : 0)}
+    ${(S.id==="consultoria"||S.id==="combo") && S.comNutri && !S.evo?`<div class="note">📍 Inclui avaliação presencial e avaliação de treino (1 treino).<br>🔁 Na renovação você paga o preço de aluno: ${brl(renovaCombo())}, em vez de ${brl(combo)}. Renovando até o dia 55, o próximo ciclo fica pronto no dia 61, sem pausa.</div>`:""}
+    ${S.evo?`<div class="note">📍 Inclui avaliação presencial e avaliação de treino.<br>🔁 No dia 61 o treino e o plano alimentar já são renovados, sem pausa e sem novo pagamento.</div>`:""}
+    ${(S.id==="consultoria"||S.id==="combo") && !S.comNutri?`<div class="note">📍 Inclui avaliação presencial com o Personal.<br>🔁 Renovando até o dia 55, você mantém o preço de aluno (${brl(C.consultoria)}) e o treino novo fica pronto no dia 61, sem pausa.</div>`:""}
     ${S.id==="convite"?`<div class="note">💻 Plano 100% online: sem avaliação presencial.</div>`:""}
-    ${isAv && (plano(S.programa)||{}).secao!=="nutri"?`<div class="note">🎁 Depois do programa: ${C.descConsult}% off na 1ª consultoria ou ${C.descCombo}% off na Consultoria + Nutri.</div>`:""}</div>
+    ${isAv && (plano(S.programa)||{}).secao!=="nutri"?`<div class="note">🎁 ${descProg()}.</div>`:""}</div>
     <div id="f-err" class="err"></div>
     <button class="btn block ${isAv||S.id==="convite"?"or":""}" style="margin-top:14px" data-send>${precisaAnamnese() ? "Responder anamnese e enviar" : "Enviar resumo no WhatsApp"}</button>
     <div class="note">${precisaAnamnese() ? "Primeiro você responde a anamnese da nutricionista (cerca de 15 minutos). Ao terminar, o WhatsApp abre com o seu resumo pronto." : "O WhatsApp abre com a mensagem pronta. É só tocar em enviar."}</div>`;
@@ -620,7 +634,7 @@ function resumo(){
   const cpm = cupomOk();
   m += cpm ? `*Valor:* ${brl(cpm.de)} − cupom ${cpm.codigo} ${cpm.pct}% (${brl(cpm.valor)}) = *${brl(r.v)}* (${r.per})\n` : `*Valor:* ${brl(r.v)} (${r.per})\n`;
   if(cpm && cpm.dono) m += `*Indicação (cupom):* ${cpm.dono}\n`;
-  if(perguntaAluno() && S.aluno) m += `*Já sou cliente:* ${S.aluno==="sim"?(S.id.startsWith("pl-")?"Sim":"Sim, quero renovar"):"Não, sou cliente novo"}\n`;
+  if(perguntaAluno() && S.aluno) m += `*Já sou cliente:* ${S.aluno==="sim"?(S.id.startsWith("pl-")?"Sim":"Sim, quero renovar pelo preço de aluno"):"Não, sou cliente novo"}\n`;
   if(S.id==="convite") m += `*Indicado por:* ${S.indicado}\n`;
   if(S.id==="semi" && S.sab) m += `*Turno no sábado:* ${S.sab}\n`;
   if(S.id==="ficha" && (S.acad||"").trim()) m += `*Onde treino:* ${S.acad.trim()}\n`;
@@ -691,7 +705,7 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   const t = e.target; if(!t.closest("#sheet")) return;
   if(t.name==="aluno") S.aluno=t.value;
-  if(t.name==="comNutri"){ S.comNutri = t.value==="1"; S.tri = t.value==="t"; }
+  if(t.name==="comNutri"){ S.comNutri = t.value==="1" || t.value==="e"; S.evo = t.value==="e"; S.tri = t.value==="t"; }
   if(t.name==="nutri") S.nutri=t.value;
   if(t.name==="programa") S.programa=t.value;
   if(t.name==="guia") S.guia = t.value==="1";
@@ -739,7 +753,7 @@ const PLANO_Q = (new URLSearchParams(location.search).get("plano")||"").toLowerC
 let planoAberto = false;
 function abrirDoLink(){
   if(planoAberto || !PLANO_Q) return;
-  const core = {consultoria:"consultoria", combo:"combo", nutri:"combo", convite:"convite", trimestral:"trimestral", semi:"semi", semipresencial:"semi", ficha:"ficha"}[PLANO_Q];
+  const core = {consultoria:"consultoria", combo:"combo", nutri:"combo", convite:"convite", trimestral:"trimestral", evolucao:"evolucao", "120":"evolucao", semi:"semi", semipresencial:"semi", ficha:"ficha"}[PLANO_Q];
   const id = core || (plano(PLANO_Q) ? "pl-"+PLANO_Q : (PLANO_Q==="hiit" && plano("metabolica") ? "pl-metabolica" : null));
   if(!id || (id==="convite" && !ativo(C.conviteAte))) return;
   planoAberto = true; (window.FRDepoisDaAbertura || (f=>f()))(() => setTimeout(()=>open(id), 200));
