@@ -101,6 +101,29 @@
     <path d="M16 70 L2 96 L2 106 L16 96 Z" fill="#d4ff3a"/><path d="M48 70 L62 96 L62 106 L48 96 Z" fill="#d4ff3a"/>
     <rect x="18" y="96" width="28" height="9" rx="2" fill="#a4a99c"/>
     <text x="32" y="83" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-weight="800" font-size="13" fill="#0f100d">FR</text></svg>`;
+  /* ===== Natal: até 06/01 o foguete vira o trenó do Papai Noel, com neve ===== */
+  const natal = Date.now() < Date.parse("2027-01-07T00:00:00-03:00");
+  const treno = `<svg viewBox="0 0 64 150" aria-hidden="true"><g class="chama"> <circle cx="32" cy="133" r="2.2" fill="#fff"/><circle cx="26" cy="138" r="1.4" fill="#ffe08a"/><circle cx="38" cy="139" r="1.6" fill="#ffe08a"/> <path d="M32 136 L33.2 140 L37 141.2 L33.2 142.4 L32 146.4 L30.8 142.4 L27 141.2 L30.8 140 Z" fill="#fff5c4"/> <circle cx="23" cy="145" r="1" fill="#fff"/><circle cx="41" cy="147" r="1.1" fill="#fff"/><circle cx="34" cy="149" r=".9" fill="#ffe08a"/> <path d="M20 131 L20.8 133.4 L23.2 134.2 L20.8 135 L20 137.4 L19.2 135 L16.8 134.2 L19.2 133.4 Z" fill="#ffe08a"/> <path d="M44 130 L44.8 132.4 L47.2 133.2 L44.8 134 L44 136.4 L43.2 134 L40.8 133.2 L43.2 132.4 Z" fill="#fff"/></g><path d="M25 84 Q22 66 19 58 M39 84 Q42 66 45 58 M25 84 Q28 52 32 31 M39 84 Q36 52 32 31" stroke="#ffd54a" stroke-width=".9" fill="none" opacity=".9"/><g transform="translate(32 24) scale(.92)"> <path d="M-3 -13 C-6 -17 -8 -19 -10 -24 M-7 -18 L-11 -17 M-8.5 -21 L-6 -24 M3 -13 C6 -17 8 -19 10 -24 M7 -18 L11 -17 M8.5 -21 L6 -24" stroke="#e8cfa6" stroke-width="1.5" fill="none" stroke-linecap="round"/> <path d="M-4 -4 L-9 -9 M4 -4 L9 -9 M-3.5 8 L-7 15 M3.5 8 L7 15" stroke="#5a3519" stroke-width="2.2" stroke-linecap="round"/> <ellipse cx="0" cy="2" rx="5.2" ry="8.6" fill="#8b5a2f"/> <ellipse cx="0" cy="3" rx="3" ry="5.5" fill="#a8723f"/> <path d="M-5.2 -1 Q0 1.5 5.2 -1 L5.2 1.4 Q0 4 -5.2 1.4 Z" fill="#c62828"/><circle cx="0" cy="2.6" r="1.4" fill="#ffd54a"/> <ellipse cx="0" cy="-8.5" rx="3.6" ry="4.4" fill="#9c6a3a"/> <ellipse cx="-3.6" cy="-10" rx="1.4" ry="0.8" fill="#9c6a3a" transform="rotate(-30 -3.6 -10)"/><ellipse cx="3.6" cy="-10" rx="1.4" ry="0.8" fill="#9c6a3a" transform="rotate(30 3.6 -10)"/> <circle cx="0" cy="-12.6" r="2.1" fill="#ff2d2d"/> <circle cx="0" cy="-12.6" r="4" fill="#ff2d2d" opacity=".25"/> </g><g transform="translate(19 51) scale(.92)"> <path d="M-3 -13 C-6 -17 -8 -19 -10 -24 M-7 -18 L-11 -17 M-8.5 -21 L-6 -24 M3 -13 C6 -17 8 -19 10 -24 M7 -18 L11 -17 M8.5 -21 L6 -24" stroke="#e8cfa6" stroke-width="1.5" fill="none" stroke-linecap="round"/> <path d="M-4 -4 L-9 -9 M4 -4 L9 -9 M-3.5 8 L-7 15 M3.5 8 L7 15" stroke="#5a3519" stroke-width="2.2" stroke-linecap="round"/> <ellipse cx="0" cy="2" rx="5.2" ry="8.6" fill="#8b5a2f"/> <ellipse cx="0" cy="3" rx="3" ry="5.5" fill="#a8723f"/> <path d="M-5.2 -1 Q0 1.5 5.2 -1 L5.2 1.4 Q0 4 -5.2 1.4 Z" fill="#c62828"/><circle cx="0" cy="2.6" r="1.4" fill="#ffd54a"/> <ellipse cx="0" cy="-8.5" rx="3.6" ry="4.4" fill="#9c6a3a"/> <ellipse cx="-3.6" cy="-10" rx="1.4" ry="0.8" fill="#9c6a3a" transform="rotate(-30 -3.6 -10)"/><ellipse cx="3.6" cy="-10" rx="1.4" ry="0.8" fill="#9c6a3a" transform="rotate(30 3.6 -10)"/> <circle cx="0" cy="-12.6" r="1.4" fill="#3a2412"/> </g><g transform="translate(45 51) scale(.92)"> <path d="M-3 -13 C-6 -17 -8 -19 -10 -24 M-7 -18 L-11 -17 M-8.5 -21 L-6 -24 M3 -13 C6 -17 8 -19 10 -24 M7 -18 L11 -17 M8.5 -21 L6 -24" stroke="#e8cfa6" stroke-width="1.5" fill="none" stroke-linecap="round"/> <path d="M-4 -4 L-9 -9 M4 -4 L9 -9 M-3.5 8 L-7 15 M3.5 8 L7 15" stroke="#5a3519" stroke-width="2.2" stroke-linecap="round"/> <ellipse cx="0" cy="2" rx="5.2" ry="8.6" fill="#8b5a2f"/> <ellipse cx="0" cy="3" rx="3" ry="5.5" fill="#a8723f"/> <path d="M-5.2 -1 Q0 1.5 5.2 -1 L5.2 1.4 Q0 4 -5.2 1.4 Z" fill="#c62828"/><circle cx="0" cy="2.6" r="1.4" fill="#ffd54a"/> <ellipse cx="0" cy="-8.5" rx="3.6" ry="4.4" fill="#9c6a3a"/> <ellipse cx="-3.6" cy="-10" rx="1.4" ry="0.8" fill="#9c6a3a" transform="rotate(-30 -3.6 -10)"/><ellipse cx="3.6" cy="-10" rx="1.4" ry="0.8" fill="#9c6a3a" transform="rotate(30 3.6 -10)"/> <circle cx="0" cy="-12.6" r="1.4" fill="#3a2412"/> </g> <path d="M10 82 C6 92 6 116 12 126 C15 130 20 129 21 126" stroke="#ffd54a" stroke-width="2.4" fill="none" stroke-linecap="round"/> <path d="M54 82 C58 92 58 116 52 126 C49 130 44 129 43 126" stroke="#ffd54a" stroke-width="2.4" fill="none" stroke-linecap="round"/> <path d="M14 88 C14 82 20 80 32 80 C44 80 50 82 50 88 L50 116 C50 124 44 127 32 127 C20 127 14 124 14 116 Z" fill="#c62828"/> <path d="M14 88 C14 82 20 80 32 80 C44 80 50 82 50 88" stroke="#ffd54a" stroke-width="2" fill="none"/> <path d="M16 117 C20 122 44 122 48 117" stroke="#8e1b1b" stroke-width="1.5" fill="none"/> <path d="M30 102 C22 104 20 116 24 121 L40 121 C44 116 42 104 34 102 Z" fill="#6d4c2e"/> <path d="M30 102 L32 98 L34 102" stroke="#6d4c2e" stroke-width="2" fill="none"/> <rect x="35" y="108" width="10" height="9" rx="1.5" fill="#d4ff3a"/><rect x="39.2" y="108" width="1.6" height="9" fill="#c62828"/><rect x="35" y="111.7" width="10" height="1.6" fill="#c62828"/> <rect x="18" y="110" width="8" height="8" rx="1.5" fill="#2e7d32"/><rect x="21.2" y="110" width="1.6" height="8" fill="#ffd54a"/> <ellipse cx="32" cy="98" rx="11" ry="9" fill="#d32f2f"/> <rect x="21.5" y="96" width="21" height="3" rx="1.5" fill="#1b1b1b"/><rect x="30" y="95.5" width="4" height="4" rx="1" fill="#ffd54a"/> <path d="M21 92 L19 101 M43 92 L45 101" stroke="#d32f2f" stroke-width="4.5" stroke-linecap="round"/> <circle cx="19" cy="102" r="2.4" fill="#f3f4ef"/><circle cx="45" cy="102" r="2.4" fill="#f3f4ef"/> <circle cx="32" cy="84" r="6.4" fill="#f4c7a1"/> <path d="M25.6 85 C25 93 29 96 32 96 C35 96 39 93 38.4 85 C36 87.5 28 87.5 25.6 85 Z" fill="#fafafa"/> <path d="M29 87.3 Q32 86 35 87.3" stroke="#fafafa" stroke-width="1.6" fill="none" stroke-linecap="round"/> <circle cx="29.6" cy="82.6" r=".9" fill="#2b1a10"/><circle cx="34.4" cy="82.6" r=".9" fill="#2b1a10"/> <circle cx="32" cy="85" r="1.2" fill="#e57373"/> <path d="M25.5 80 C26 72 31 68 37 66 C35 70 38 74 38.5 80 Z" fill="#d32f2f"/> <rect x="25" y="78.6" width="14" height="3.2" rx="1.6" fill="#fafafa"/> <circle cx="37.6" cy="66" r="2.2" fill="#fafafa"/> </svg>`;
+  const nave = natal ? treno : foguete;
+  const neve = n => { let h = ""; for(let i = 0; i < n; i++){ const z = .4 + Math.random()*.9, floco = Math.random() < .28;
+    h += `<i class="fl${floco?" fk":""}" style="left:${(Math.random()*104 - 2).toFixed(1)}%;font-size:${(floco?12:5)*z+2|0}px;opacity:${(.45+.5*z).toFixed(2)};animation-duration:${(5+7/z*Math.random()+3).toFixed(1)}s,${(2+Math.random()*3).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s,-${(Math.random()*3).toFixed(1)}s">${floco?"❄":""}</i>`; }
+    return `<div class="neve" aria-hidden="true">${h}</div>`; };
+  if(natal){ const ns = document.createElement("style"); ns.textContent = `
+  .neve{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+  .neve .fl{position:absolute;top:-6vh;width:1em;height:1em;line-height:1;text-align:center;color:#fff;border-radius:50%;animation:fxNeve linear infinite,fxBalanco ease-in-out infinite alternate}
+  .neve .fl:not(.fk){background:#fff;box-shadow:0 0 6px rgba(255,255,255,.7)}
+  .neve .fk{text-shadow:0 0 8px rgba(190,225,255,.9)}
+  @keyframes fxNeve{to{top:106vh}}
+  @keyframes fxBalanco{from{margin-left:-14px}to{margin-left:14px}}
+  .fx-splash .pad{background:linear-gradient(#ffffff,#cfe3f2);box-shadow:0 0 30px rgba(255,255,255,.35);border-radius:40px 40px 8px 8px;height:16px}
+  .fx-splash .fog-s svg,.fx-voo .fog svg{filter:drop-shadow(0 0 16px rgba(255,224,138,.55))}
+  .fx-splash .badge{position:relative}
+  .fx-splash .gorro{position:absolute;left:46px;top:-30px;width:56px;transform:rotate(18deg)}
+  .fx-splash .natal-l{margin-top:8px;font:700 12px Poppins,system-ui,sans-serif;letter-spacing:.28em;color:#ffe08a;opacity:0;animation:fxIn .6s .55s forwards}
+  .fx-voo{background:radial-gradient(ellipse at 50% 120%, #10233a 0%, #0b0c09 60%)}
+  .fx-voo .flash{background:#fff}`; document.head.appendChild(ns); }
+  const gorro = `<svg class="gorro" viewBox="0 0 60 44" aria-hidden="true"><path d="M8 34 C10 18 24 6 44 4 C40 12 44 22 46 34 Z" fill="#d32f2f"/><rect x="4" y="30" width="46" height="10" rx="5" fill="#fafafa"/><circle cx="46" cy="5" r="5.5" fill="#fafafa"/></svg>`;
+
   /* ===== Céu da abertura: Terra → Lua → galáxia → buraco negro → portal para a consultoria =====
      Tudo desenhado num canvas. Terra, Lua, galáxia e disco do buraco negro são gerados uma vez,
      em pedaços, durante a contagem 3-2-1, para não travar a tela. */
@@ -216,11 +239,11 @@
     tam(); addEventListener("resize", tam);
 
     const SP = {};
-    const spFogo = sprite([[0,"rgba(255,255,240,1)"],[.22,"rgba(255,225,130,.95)"],[.55,"rgba(255,122,47,.5)"],[1,"rgba(255,70,20,0)"]]);
-    const spFum = sprite([[0,"rgba(205,205,200,.6)"],[.5,"rgba(150,150,145,.28)"],[1,"rgba(120,120,120,0)"]]);
+    const spFogo = natal ? sprite([[0,"rgba(255,255,255,1)"],[.2,"rgba(255,246,200,.95)"],[.5,"rgba(255,214,90,.45)"],[1,"rgba(255,200,60,0)"]]) : sprite([[0,"rgba(255,255,240,1)"],[.22,"rgba(255,225,130,.95)"],[.55,"rgba(255,122,47,.5)"],[1,"rgba(255,70,20,0)"]]);
+    const spFum = natal ? sprite([[0,"rgba(255,255,255,.7)"],[.5,"rgba(220,235,250,.3)"],[1,"rgba(200,220,240,0)"]]) : sprite([[0,"rgba(205,205,200,.6)"],[.5,"rgba(150,150,145,.28)"],[1,"rgba(120,120,120,0)"]]);
     const spLuz = sprite([[0,"rgba(212,255,58,.5)"],[1,"rgba(212,255,58,0)"]]);
     const img = new Image(); let imgOk = false; img.onload = () => imgOk = true;
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(foguete.replace(/<g class="chama">[\s\S]*?<\/g>/, "").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="600" '));
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(nave.replace(/<g class="chama">[\s\S]*?<\/g>/, "").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="600" '));
     (async () => {
       try{
         SP.lua = await gerarLua(300);
@@ -277,7 +300,7 @@
       ctx.globalCompositeOperation = "lighter";
       ctx.globalAlpha = alf*.35; ctx.drawImage(spFogo, -w*1.3, ny - w*1.1, w*2.6, w*2.6);
       ctx.globalAlpha = alf;
-      const fl = h*(.42 + .14*Math.random())*empuxo, fw = w*.46;
+      const fl = h*(.42 + .14*Math.random())*empuxo*(natal ? .6 : 1), fw = w*(natal ? .7 : .46);
       ctx.drawImage(spFogo, -fw/2, ny - fl*.3, fw, fl*1.3);
       ctx.drawImage(spFogo, -fw*.28, ny - fl*.12, fw*.56, fl*.6);
       ctx.globalCompositeOperation = "source-over";
@@ -431,11 +454,11 @@
     const s = document.createElement("div"); s.className = "fx-splash"; s.setAttribute("role","dialog"); s.setAttribute("aria-label","Família FR");
     let pts = ""; for(let i=0;i<22;i++) pts += `<i class="pt" style="left:${Math.random()*100}%;animation-duration:${2.2+Math.random()*2.5}s;animation-delay:${Math.random()*2}s;transform:scale(${.5+Math.random()})"></i>`;
     s.innerHTML = `<div class="glow"></div><div class="aneis"><i></i><i></i><i></i></div>${pts}
-      <div class="tx"><div class="badge">FR</div><div class="nome">FAMÍLIA FR</div>
+      ${natal ? neve(110) : ""}<div class="tx"><div class="badge">FR${natal ? gorro : ""}</div><div class="nome">FAMÍLIA FR</div>${natal ? `<div class="natal-l">🎄 FELIZ NATAL 🎄</div>` : ""}
         <div class="l1">${AB.l1}</div><div class="l2"${AB.l2menor?' style="font-size:clamp(26px,7.4vw,50px)"':""}>${AB.l2}</div></div>
       <div class="cont" aria-live="polite"></div>
-      <div class="base"><div class="fog-s">${foguete}</div><div class="pad"></div><i class="vap"></i><i class="vap v2"></i><i class="vap v3"></i></div>
-      <button class="lancar" type="button">🚀 LANÇAR</button><button class="pular" type="button">Pular ›</button>`;
+      <div class="base"><div class="fog-s">${nave}</div><div class="pad"></div><i class="vap"></i><i class="vap v2"></i><i class="vap v3"></i></div>
+      <button class="lancar" type="button">${natal ? "🎅 LANÇAR" : "🚀 LANÇAR"}</button><button class="pular" type="button">Pular ›</button>`;
     document.body.appendChild(s); document.documentElement.style.overflow = "hidden";
     let ceu = null; try{ ceu = montarCeu(s); }catch(e){ ceu = null; }
     const cont = s.querySelector(".cont"), btn = s.querySelector(".lancar");
@@ -460,7 +483,7 @@
     voando = true;
     const v = document.createElement("div"); v.className = "fx-voo";
     let estrelas = ""; for(let i=0;i<34;i++){ const h = 40 + Math.random()*120; estrelas += `<i class="st" style="left:${Math.random()*100}%;height:${h}px;animation-duration:${.35+Math.random()*.5}s;animation-delay:${Math.random()*.6}s;opacity:${.3+Math.random()*.7}"></i>`; }
-    v.innerHTML = `${estrelas}<div class="fum"></div><div class="tx">Decolando rumo ao<br><em>seu melhor resultado</em></div><div class="fog">${foguete}</div><div class="flash"></div>`;
+    v.innerHTML = `${estrelas}<div class="fum"></div><div class="tx">${natal ? "Ho ho ho! Rumo ao" : "Decolando rumo ao"}<br><em>seu melhor resultado</em></div><div class="fog">${nave}</div><div class="flash"></div>${natal ? neve(26) : ""}`;
     document.body.appendChild(v);
     try{ navigator.vibrate && navigator.vibrate([20,40,30]); }catch(e){}
     setTimeout(() => { depois && depois(); }, 1050);
