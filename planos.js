@@ -29,9 +29,9 @@ window.FRPlanos = (function(){
       const quando = !abre ? "" : (b => { const dia = `${String(b.getUTCDate()).padStart(2,"0")}/${String(b.getUTCMonth()+1).padStart(2,"0")}`, h = `${b.getUTCHours()}h${b.getUTCMinutes()?String(b.getUTCMinutes()).padStart(2,"0"):""}`;
         const hoje = new Date(Date.now() - 3*3600e3), am = new Date(hoje.getTime() + 864e5); const mesmo = x => x.getUTCDate()===b.getUTCDate() && x.getUTCMonth()===b.getUTCMonth();
         return (mesmo(hoje) ? `hoje (${dia})` : mesmo(am) ? `amanhã (${dia})` : `dia ${dia}`) + ` às ${h}`; })(new Date(abre.getTime() - 3*3600e3));
-      lista.push({nome:"📣 Aviso da Black Friday", status: !antes, url: base + "bf/" + (ref ? "?nutri=" + encodeURIComponent(ref) : ""),
+      lista.push({nome: antes ? "📣 Aviso da Black Friday" : `📣 Aviso: ${C.promoNome||"promoção"}`, status: !antes, url: base + "bf/" + (ref ? "?nutri=" + encodeURIComponent(ref) : ""),
         txt: antes ? `🖤🔥 Vem aí a primeira Black Friday da Família FR! Os preços abrem ${quando}. Treino e nutrição do seu jeito, com a equipe FR. Entre na fila de espera e receba primeiro:`
-                   : `🖤🔥 BLACK FRIDAY da Família FR${C.promoAte ? `, até ${String(C.promoAte).split("-").reverse().slice(0,2).join("/")}` : ""}! Consultoria online de ${brl(C.consultoria||200)} por ${brl(C.consultoriaPromo)} e Consultoria + Nutri de ${brl(combo)} por ${brl(C.comboPromo)}. Treino e nutrição do seu jeito, com a equipe FR. Garanta o seu aqui 👉`});
+                   : `🔥 ${(C.promoNome||"Promoção").toUpperCase()} da Família FR${C.promoAte ? `, até ${String(C.promoAte).split("-").reverse().slice(0,2).join("/")}` : ""}! Consultoria online de ${brl(C.consultoria||200)} por ${brl(C.consultoriaPromo)} e Consultoria + Nutri de ${brl(combo)} por ${brl(C.comboPromo)}. Treino e nutrição do seu jeito, com a equipe FR. Garanta o seu aqui 👉`});
     }
     // Só na Área do FR: página onde os alunos geram o cupom (capa: img/og/cupom.jpg)
     if(!ref && C.cupomAtivo !== false) lista.push({nome:"🎟️ Cupom de aluno (o aluno gera o dele)", url: base + "cupom.html",
